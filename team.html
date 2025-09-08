@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traders@BPHC | Team</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="index.html"><img src="logo.png" alt="Logo" class="logo"></a>
+        <a href="index.html" class="brand">Traders@BPHC</a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html" class="active">Team</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="induction.html">Induction</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="suggestion.html">Suggestions</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section>
+      <h2>Leadership Team 2025</h2>
+      <div class="card-grid">
+        <div class="card"><h3>President</h3><p>Ayush Karpe – Leads the club with vision and responsibility</p></div>
+        <div class="card"><h3>Secretary</h3><p>Tanuj Gupta – Manages records, coordination, and communication</p></div>
+        <div class="card"><h3>Operations Head</h3><p>Upasana Agarwal – Ensures smooth functioning and efficiency</p></div>
+        <div class="card"><h3>Joint Secretary</h3><p>Shivank Raj – Supports administration and event planning</p></div>
+        <div class="card"><h3>Treasurer</h3><p>Abhilash – Handles financial planning and budgeting</p></div>
+        <div class="card"><h3>Coordinator</h3><p>Shubham Sagar – Oversees coordination of events and tasks</p></div>
+        <div class="card"><h3>Design Head</h3><p>Shishir B Somayagi – Brings creativity through design and visuals</p></div>
+        <div class="card"><h3>Outreach & Publicity Head</h3><p>Shradha – Spreads awareness and manages publicity</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Jarvis -->
+  <div id="jarvis-bubble">💬</div>
+  <div id="jarvis-chat">
+    <div class="jarvis-header">
+      <strong>Jarvis</strong> – Your Assistant
+      <span id="jarvis-close">&times;</span>
+    </div>
+    <div class="jarvis-body">
+      <p>Hello, I’m Jarvis.<br>How can I help you today?</p>
+      <div class="jarvis-options">
+        <button onclick="jarvisReply('club')">About the Club</button>
+        <button onclick="jarvisReply('induction')">Induction Process</button>
+        <button onclick="jarvisReply('achievements')">Achievements</button>
+        <button onclick="jarvisReply('events')">Events</button>
+        <button onclick="jarvisReply('team')">Team</button>
+        <button onclick="jarvisReply('contact')">Contact Us</button>
+        <button onclick="window.location.href='suggestion.html'">Other Doubts</button>
+      </div>
+      <div id="jarvis-answer"></div>
+    </div>
+  </div>
+
+  <script>
+    const bubble = document.getElementById("jarvis-bubble");
+    const chat = document.getElementById("jarvis-chat");
+    const closeBtn = document.getElementById("jarvis-close");
+    const answerBox = document.getElementById("jarvis-answer");
+
+    bubble.onclick = () => chat.style.display = "flex";
+    closeBtn.onclick = () => chat.style.display = "none";
+
+    function jarvisReply(type) {
+      let reply = "";
+      switch(type) {
+        case "club":
+          reply = "TRADERS@BPHC is a vibrant student community at BITS Pilani Hyderabad. Learn more on the About page.";
+          break;
+        case "induction":
+          reply = "We induct fresh talent every year into different domains. Details on the Induction page.";
+          break;
+        case "achievements":
+          reply = "Our club has won multiple national and international awards. Check the Achievements page.";
+          break;
+        case "events":
+          reply = "We host trading simulations, hackathons, workshops and more. Visit the Events page.";
+          break;
+        case "team":
+          reply = "Our leadership team includes President, Secretary, and domain heads. See the Team page.";
+          break;
+        case "contact":
+          reply = "Want to reach us? Go to the Contact Us page for details.";
+          break;
+      }
+      answerBox.innerHTML = reply;
+    }
+  </script>
+</body>
+</html>

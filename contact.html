@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traders@BPHC | Contact Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function handleContact(event) {
+      event.preventDefault();
+      alert("✅ Your message has been sent!");
+      document.getElementById("contactForm").reset();
+    }
+  </script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="index.html"><img src="logo.png" alt="Logo" class="logo"></a>
+        <a href="index.html" class="brand">Traders@BPHC</a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="induction.html">Induction</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="suggestion.html">Suggestion</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <h2>📞 Contact Us</h2>
+    <p style="margin-bottom:20px;">
+      Got questions, ideas, or want to collaborate? We’d love to hear from you! 
+      Reach out to us through the details below or send us a message directly.
+    </p>
+
+    <div class="card-grid">
+      <!-- Contact Details -->
+      <div class="card">
+        <h3>📍 Our Location</h3>
+        <p>BITS Pilani, Hyderabad Campus</p>
+        <p>Shamirpet, Hyderabad - 500078</p>
+      </div>
+
+      <div class="card">
+        <h3>📧 Email</h3>
+        <p><a href="mailto:traders@bphc.ac.in" style="color:var(--accent); text-decoration:none;">traders@bphc.ac.in</a></p>
+      </div>
+
+      <div class="card">
+        <h3>📱 Phone</h3>
+        <p>+91 98765 43210</p>
+        <p>+91 91234 56789</p>
+      </div>
+
+      <div class="card">
+        <h3>🌐 Follow Us</h3>
+        <p>
+          <a href="#" style="color:var(--accent); text-decoration:none;">Instagram</a> | 
+          <a href="#" style="color:var(--accent); text-decoration:none;">LinkedIn</a> | 
+          <a href="#" style="color:var(--accent); text-decoration:none;">Twitter</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <section style="margin-top:30px;">
+      <h3>💬 Send Us a Message</h3>
+      <form id="contactForm" class="chat-form" onsubmit="handleContact(event)">
+        <label for="cname">Full Name:</label>
+        <input type="text" id="cname" name="cname" placeholder="Enter your name" required>
+
+        <label for="cemail">Email Address:</label>
+        <input type="email" id="cemail" name="cemail" placeholder="Enter your email" required>
+
+        <label for="cmessage">Your Message:</label>
+        <textarea id="cmessage" name="cmessage" rows="4" placeholder="Type your message..." required></textarea>
+
+        <button type="submit">📨 Send Message</button>
+      </form>
+    </section>
+  </main>
+<!-- Jarvis Chatbot -->
+<div id="jarvis-bubble">💬</div>
+
+<div id="jarvis-chat">
+  <div class="jarvis-header">
+    <strong>Jarvis</strong> – Your Assistant
+    <span id="jarvis-close">&times;</span>
+  </div>
+  <div class="jarvis-body">
+    <p>Hello, I’m Jarvis 🤖<br>How can I help you today?</p>
+    <div class="jarvis-options">
+      <button onclick="jarvisReply('club')">About the Club</button>
+      <button onclick="jarvisReply('induction')">Induction Process</button>
+      <button onclick="jarvisReply('achievements')">Achievements</button>
+      <button onclick="jarvisReply('events')">Events</button>
+      <button onclick="jarvisReply('team')">Team</button>
+      <button onclick="jarvisReply('contact')">Contact Us</button>
+      <button onclick="window.location.href='suggestion.html'">Other Doubts ❓</button>
+    </div>
+    <div id="jarvis-answer"></div>
+  </div>
+</div>
+<script>
+  const bubble = document.getElementById("jarvis-bubble");
+  const chat = document.getElementById("jarvis-chat");
+  const closeBtn = document.getElementById("jarvis-close");
+  const answerBox = document.getElementById("jarvis-answer");
+
+  bubble.onclick = () => chat.style.display = "flex";
+  closeBtn.onclick = () => chat.style.display = "none";
+
+  function jarvisReply(type) {
+    let reply = "";
+    switch(type) {
+      case "club":
+        reply = "TRADERS@BPHC is a vibrant student community at BITS Pilani Hyderabad. Learn more on the About page.";
+        break;
+      case "induction":
+        reply = "We induct fresh talent every year into different domains. Details on the Induction page.";
+        break;
+      case "achievements":
+        reply = "Our club has won multiple national and international awards. Check the Achievements page.";
+        break;
+      case "events":
+        reply = "We host trading simulations, hackathons, workshops and more. Visit the Events page.";
+        break;
+      case "team":
+        reply = "Our leadership team includes President, Secretary, and domain heads. See the Team page.";
+        break;
+      case "contact":
+        reply = "Want to reach us? Go to the Contact Us page for details.";
+        break;
+    }
+    answerBox.innerHTML = reply;
+  }
+</script>
+</body>
+</html>

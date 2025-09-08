@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traders@BPHC | Induction</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="index.html"><img src="logo.png" alt="Logo" class="logo"></a>
+        <a href="index.html" class="brand">Traders@BPHC</a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="induction.html" class="active">Induction</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="suggestion.html">Suggestion</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <h2>🎯 Induction Process at TRADERS@BPHC</h2>
+    <p>
+      Every year, TRADERS@BPHC opens its doors to fresh talent through a yearly, 
+      batchwise induction process. 
+    </p>
+    <p>
+      It’s an invitation to be part of a community that thrives on creativity, 
+      learning, and teamwork. The process is designed to identify students who 
+      are not only passionate about finance and trading but also bring unique 
+      skills in design, tech, writing, and leadership.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Step 1: Application Submission</h3>
+        <p>
+          Interested students fill out a form where they showcase their skills, 
+          interests, and enthusiasm for joining the club. This is the first step 
+          where we get to know your strengths and where you might fit best.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Step 2: Shortlisting</h3>
+        <p>
+          Applications are reviewed to shortlist candidates who demonstrate potential, 
+          creativity, and commitment. The goal is not to look for perfect traders, 
+          but for curious learners and enthusiastic contributors.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Step 3: Interactive Tasks</h3>
+        <p>
+          Shortlisted applicants are given fun yet challenging tasks tailored to 
+          different domains—finance puzzles, design work, writing, or coding mini-tools. 
+          These tasks let you showcase your practical skills.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Step 4: Interview/Interaction Round</h3>
+        <p>
+          A casual yet meaningful interaction with the core team follows, where applicants 
+          can share their ideas, passion, and vision. This is also your chance to ask 
+          questions and understand how the club works.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Step 5: Final Selection & Induction</h3>
+        <p>
+          The final list of members is released, followed by a fun orientation where 
+          freshers meet the team, understand workflows, and kickstart their journey 
+          with energy and excitement.
+        </p>
+      </div>
+    </div>
+
+    <section style="margin-top:20px; text-align:center;">
+      <p style="font-style:italic; color:var(--muted);">
+        At TRADERS@BPHC, induction is more than a process—it’s the beginning of a 
+        journey filled with teamwork, creativity, learning, and lifelong memories.
+      </p>
+      <h3 style="
+        margin-top:20px;
+        color:var(--accent);
+        font-size: 24px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      ">
+        ✨ Your skills can be the next big trade — are you ready to join?
+      </h3>
+    </section>
+  </main>
+<!-- Jarvis Chatbot -->
+<div id="jarvis-bubble">💬</div>
+
+<div id="jarvis-chat">
+  <div class="jarvis-header">
+    <strong>Jarvis</strong> – Your Assistant
+    <span id="jarvis-close">&times;</span>
+  </div>
+  <div class="jarvis-body">
+    <p>Hello, I’m Jarvis 🤖<br>How can I help you today?</p>
+    <div class="jarvis-options">
+      <button onclick="jarvisReply('club')">About the Club</button>
+      <button onclick="jarvisReply('induction')">Induction Process</button>
+      <button onclick="jarvisReply('achievements')">Achievements</button>
+      <button onclick="jarvisReply('events')">Events</button>
+      <button onclick="jarvisReply('team')">Team</button>
+      <button onclick="jarvisReply('contact')">Contact Us</button>
+      <button onclick="window.location.href='suggestion.html'">Other Doubts ❓</button>
+    </div>
+    <div id="jarvis-answer"></div>
+  </div>
+</div>
+<script>
+  const bubble = document.getElementById("jarvis-bubble");
+  const chat = document.getElementById("jarvis-chat");
+  const closeBtn = document.getElementById("jarvis-close");
+  const answerBox = document.getElementById("jarvis-answer");
+
+  bubble.onclick = () => chat.style.display = "flex";
+  closeBtn.onclick = () => chat.style.display = "none";
+
+  function jarvisReply(type) {
+    let reply = "";
+    switch(type) {
+      case "club":
+        reply = "TRADERS@BPHC is a vibrant student community at BITS Pilani Hyderabad. Learn more on the About page.";
+        break;
+      case "induction":
+        reply = "We induct fresh talent every year into different domains. Details on the Induction page.";
+        break;
+      case "achievements":
+        reply = "Our club has won multiple national and international awards. Check the Achievements page.";
+        break;
+      case "events":
+        reply = "We host trading simulations, hackathons, workshops and more. Visit the Events page.";
+        break;
+      case "team":
+        reply = "Our leadership team includes President, Secretary, and domain heads. See the Team page.";
+        break;
+      case "contact":
+        reply = "Want to reach us? Go to the Contact Us page for details.";
+        break;
+    }
+    answerBox.innerHTML = reply;
+  }
+</script>
+</body>
+</html>

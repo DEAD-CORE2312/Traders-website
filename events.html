@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traders@BPHC | Events</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="index.html"><img src="logo.png" alt="Logo" class="logo"></a>
+        <a href="index.html" class="brand">Traders@BPHC</a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="events.html" class="active">Events</a></li>
+        <li><a href="induction.html">Induction</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="suggestion.html">Suggestions</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section>
+      <h2>Upcoming Events</h2>
+      <div class="event-grid">
+        <div class="event-card">
+          <span class="badge competition">Competition</span>
+          <h3>Annual Trading Simulation 2025</h3>
+          <p class="event-date">Date: TBA</p>
+          <p>A gamified stock market experience where students trade virtual assets under dynamic market conditions.</p>
+        </div>
+        <div class="event-card">
+          <span class="badge workshop">Workshop</span>
+          <h3>Finance 101: Crash Course for Beginners</h3>
+          <p class="event-date">Date: February 2025</p>
+          <p>Interactive workshop introducing finance, investments, and stock markets—perfect for newcomers.</p>
+        </div>
+        <div class="event-card">
+          <span class="badge hackathon">Hackathon</span>
+          <h3>Tech Meets Trade Hackathon</h3>
+          <p class="event-date">Date: March 2025</p>
+          <p>24-hour innovation hackathon where finance enthusiasts, coders, and designers create new trading tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Past Events</h2>
+      <div class="event-grid">
+        <div class="event-card">
+          <span class="badge competition">Competition</span>
+          <h3>Virtual Stock Market Challenge 2024</h3>
+          <p class="event-date">September 2024</p>
+          <p>A flagship event with 200+ participants competing in a simulated high-pressure trading environment.</p>
+        </div>
+        <div class="event-card">
+          <span class="badge lecture">Guest Lecture: Future of Fintech</span>
+          <p class="event-date">July 2024</p>
+          <p>Industry experts shared insights into fintech, blockchain, and AI-driven trading innovations.</p>
+        </div>
+        <div class="event-card">
+          <span class="badge awareness">Financial Literacy Week 2023</span>
+          <p class="event-date">March 2023</p>
+          <p>A week-long initiative with workshops, quizzes, and mentorship sessions, reaching 500+ students.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Jarvis -->
+  <div id="jarvis-bubble">💬</div>
+  <div id="jarvis-chat">
+    <div class="jarvis-header">
+      <strong>Jarvis</strong> – Your Assistant
+      <span id="jarvis-close">&times;</span>
+    </div>
+    <div class="jarvis-body">
+      <p>Hello, I’m Jarvis.<br>How can I help you today?</p>
+      <div class="jarvis-options">
+        <button onclick="jarvisReply('club')">About the Club</button>
+        <button onclick="jarvisReply('induction')">Induction Process</button>
+        <button onclick="jarvisReply('achievements')">Achievements</button>
+        <button onclick="jarvisReply('events')">Events</button>
+        <button onclick="jarvisReply('team')">Team</button>
+        <button onclick="jarvisReply('contact')">Contact Us</button>
+        <button onclick="window.location.href='suggestion.html'">Other Doubts</button>
+      </div>
+      <div id="jarvis-answer"></div>
+    </div>
+  </div>
+
+  <script>
+    const bubble = document.getElementById("jarvis-bubble");
+    const chat = document.getElementById("jarvis-chat");
+    const closeBtn = document.getElementById("jarvis-close");
+    const answerBox = document.getElementById("jarvis-answer");
+
+    bubble.onclick = () => chat.style.display = "flex";
+    closeBtn.onclick = () => chat.style.display = "none";
+
+    function jarvisReply(type) {
+      let reply = "";
+      switch(type) {
+        case "club": reply = "Learn about us in the About page."; break;
+        case "induction": reply = "See Induction page for process details."; break;
+        case "achievements": reply = "Check our awards and recognition on Achievements page."; break;
+        case "events": reply = "This is the Events page with upcoming and past activities."; break;
+        case "team": reply = "Meet our leadership team on the Team page."; break;
+        case "contact": reply = "Go to Contact Us page for details."; break;
+      }
+      answerBox.innerHTML = reply;
+    }
+  </script>
+</body>
+</html>

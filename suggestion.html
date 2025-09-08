@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traders@BPHC | Suggestions</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault(); // Prevents page reload
+      alert("✅ Sent Successfully!");
+      document.getElementById("suggestionForm").reset(); // clears form
+    }
+  </script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="index.html"><img src="logo.png" alt="Logo" class="logo"></a>
+        <a href="index.html" class="brand">Traders@BPHC</a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="induction.html">Induction</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="suggestion.html" class="active">Suggestion</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <h2>💬 Suggestions & Queries</h2>
+    <p>
+      Have an idea, query, or feedback for TRADERS@BPHC? 
+      Drop it here — we’d love to hear from you!
+    </p>
+
+    <form id="suggestionForm" class="chat-form" onsubmit="handleSubmit(event)">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+      <label for="idno">ID Number:</label>
+      <input type="text" id="idno" name="idno" placeholder="Enter your ID" required>
+
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+      <label for="message">Your Suggestion / Query:</label>
+      <textarea id="message" name="message" rows="4" placeholder="Type your message..." required></textarea>
+
+      <button type="submit">🚀 Send</button>
+    </form>
+  </main>
+<!-- Jarvis Chatbot -->
+<div id="jarvis-bubble">💬</div>
+
+<div id="jarvis-chat">
+  <div class="jarvis-header">
+    <strong>Jarvis</strong> – Your Assistant
+    <span id="jarvis-close">&times;</span>
+  </div>
+  <div class="jarvis-body">
+    <p>Hello, I’m Jarvis 🤖<br>How can I help you today?</p>
+    <div class="jarvis-options">
+      <button onclick="jarvisReply('club')">About the Club</button>
+      <button onclick="jarvisReply('induction')">Induction Process</button>
+      <button onclick="jarvisReply('achievements')">Achievements</button>
+      <button onclick="jarvisReply('events')">Events</button>
+      <button onclick="jarvisReply('team')">Team</button>
+      <button onclick="jarvisReply('contact')">Contact Us</button>
+      <button onclick="window.location.href='suggestion.html'">Other Doubts ❓</button>
+    </div>
+    <div id="jarvis-answer"></div>
+  </div>
+</div>
+<script>
+  const bubble = document.getElementById("jarvis-bubble");
+  const chat = document.getElementById("jarvis-chat");
+  const closeBtn = document.getElementById("jarvis-close");
+  const answerBox = document.getElementById("jarvis-answer");
+
+  bubble.onclick = () => chat.style.display = "flex";
+  closeBtn.onclick = () => chat.style.display = "none";
+
+  function jarvisReply(type) {
+    let reply = "";
+    switch(type) {
+      case "club":
+        reply = "TRADERS@BPHC is a vibrant student community at BITS Pilani Hyderabad. Learn more on the About page.";
+        break;
+      case "induction":
+        reply = "We induct fresh talent every year into different domains. Details on the Induction page.";
+        break;
+      case "achievements":
+        reply = "Our club has won multiple national and international awards. Check the Achievements page.";
+        break;
+      case "events":
+        reply = "We host trading simulations, hackathons, workshops and more. Visit the Events page.";
+        break;
+      case "team":
+        reply = "Our leadership team includes President, Secretary, and domain heads. See the Team page.";
+        break;
+      case "contact":
+        reply = "Want to reach us? Go to the Contact Us page for details.";
+        break;
+    }
+    answerBox.innerHTML = reply;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traders@BPHC | About</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="index.html"><img src="logo.png" alt="Logo" class="logo"></a>
+        <a href="index.html" class="brand">Traders@BPHC</a>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="induction.html">Induction</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="suggestion.html">Suggestions</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <section>
+      <h2>About the Traders Club</h2>
+      <p>
+        The Traders Club of BITS Pilani, Hyderabad Campus (TRADERS@BPHC) is a 
+        vibrant student community that brings together learners from diverse 
+        backgrounds with a shared passion for exploring ideas and building skills. 
+        While rooted in finance and trading, the club goes far beyond—encouraging 
+        creativity in design, innovation in tech, and collaboration across domains. 
+      </p>
+      <p>
+        It thrives on energy, teamwork, and curiosity, creating an environment where 
+        students not only learn practical skills but also enjoy the process of 
+        working together. What sets TRADERS@BPHC apart is its ability to blend 
+        serious growth with fun—whether it’s brainstorming new projects, hosting 
+        events, or simply sharing knowledge, the club ensures every member leaves 
+        with experiences that are both meaningful and memorable.
+      </p>
+    </section>
+
+    <section>
+      <h2>About Trading</h2>
+      <p>
+        Trading is the process of buying and selling financial assets—like stocks, 
+        commodities, or currencies—with the aim of creating value. It’s not just 
+        about numbers; it’s about strategy, discipline, and understanding how 
+        markets behave. 
+      </p>
+      <p>
+        Through trading, students can develop problem-solving skills, analytical 
+        thinking, and financial awareness that extend far beyond the classroom. 
+        For anyone eager to peek into the world of markets and money, the Traders 
+        Club is the place to begin, experiment, and discover more.
+      </p>
+    </section>
+
+    <section>
+      <h2>Foundation of TRADERS@BPHC</h2>
+      <p>
+        The Traders Club of BITS Pilani, Hyderabad Campus (TRADERS@BPHC) was 
+        founded with a simple yet powerful vision—to create a space where students 
+        could go beyond textbooks and explore the real-world dynamics of finance, 
+        markets, and innovation. 
+      </p>
+      <p>
+        What began as an initiative by a handful of passionate students soon grew 
+        into a structured club that embraced not just trading, but also technology, 
+        design, and creative collaboration. The foundation of the club rests on 
+        curiosity, teamwork, and the belief that learning is most impactful when it 
+        is practical, hands-on, and fun. 
+      </p>
+      <p>
+        Since its establishment, TRADERS@BPHC has become a hub for enthusiastic 
+        learners who bring energy, creativity, and dedication, making it one of the 
+        most vibrant student communities on campus.
+      </p>
+    </section>
+  </main>
+
+  <!-- Jarvis -->
+  <div id="jarvis-bubble">💬</div>
+  <div id="jarvis-chat">
+    <div class="jarvis-header">
+      <strong>Jarvis</strong> – Your Assistant
+      <span id="jarvis-close">&times;</span>
+    </div>
+    <div class="jarvis-body">
+      <p>Hello, I’m Jarvis.<br>How can I help you today?</p>
+      <div class="jarvis-options">
+        <button onclick="jarvisReply('club')">About the Club</button>
+        <button onclick="jarvisReply('induction')">Induction Process</button>
+        <button onclick="jarvisReply('achievements')">Achievements</button>
+        <button onclick="jarvisReply('events')">Events</button>
+        <button onclick="jarvisReply('team')">Team</button>
+        <button onclick="jarvisReply('contact')">Contact Us</button>
+        <button onclick="window.location.href='suggestion.html'">Other Doubts</button>
+      </div>
+      <div id="jarvis-answer"></div>
+    </div>
+  </div>
+
+  <script>
+    const bubble = document.getElementById("jarvis-bubble");
+    const chat = document.getElementById("jarvis-chat");
+    const closeBtn = document.getElementById("jarvis-close");
+    const answerBox = document.getElementById("jarvis-answer");
+
+    bubble.onclick = () => chat.style.display = "flex";
+    closeBtn.onclick = () => chat.style.display = "none";
+
+    function jarvisReply(type) {
+      let reply = "";
+      switch(type) {
+        case "club":
+          reply = "TRADERS@BPHC is a vibrant student community at BITS Pilani Hyderabad. Learn more on the About page.";
+          break;
+        case "induction":
+          reply = "We induct fresh talent every year into different domains. Details on the Induction page.";
+          break;
+        case "achievements":
+          reply = "Our club has won multiple national and international awards. Check the Achievements page.";
+          break;
+        case "events":
+          reply = "We host trading simulations, hackathons, workshops and more. Visit the Events page.";
+          break;
+        case "team":
+          reply = "Our leadership team includes President, Secretary, and domain heads. See the Team page.";
+          break;
+        case "contact":
+          reply = "Want to reach us? Go to the Contact Us page for details.";
+          break;
+      }
+      answerBox.innerHTML = reply;
+    }
+  </script>
+</body>
+</html>
